@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <Items>
-  <!-- No oxygentankrefiller tag: the Load Items order sends bots to that tag with loose oxygen tanks, and this container only takes suits. -->
+  <!-- No oxygentankrefiller tag, as in the original: the Load Items order targets that tag. The refill does not need it. -->
   <Item name="" identifier="EXOdivingsuitlocker" category="Diving" linkable="true" allowedlinks="oxygenerator,intakevent" tags="container,divingsuitcontainer,divingsuitcontainerwindow" pickdistance="50" scale="0.5">
     <Fabricate suitablefabricators="fabricator" requiredtime="20">
       <RequiredSkill identifier="mechanical" level="20" />

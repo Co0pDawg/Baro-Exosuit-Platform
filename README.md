@@ -42,9 +42,10 @@ define the same item, so only one may be enabled.
 
 ## Notes
 
-- The refill needs power and a running oxygen generator on the same submarine (or one docked to it).
-- A platform built while off the submarine starts refilling from the next round.
-- Bots on the Load Items order do not bring loose oxygen tanks to it: it only takes suits.
+- The refill needs power and a running oxygen generator on the same submarine.
+- The platform finds the oxygen generators once per round, the first time it is powered aboard. If
+  that happened on another submarine or an outpost, the refill starts from the next round.
+- It does not carry the `oxygentankrefiller` tag, so the Load Items order ignores it.
 - English only. The original's Chinese text described the old behaviour and is not included.
 
 ## Verify
@@ -57,7 +58,8 @@ python -I tests/verify.py "<Barotrauma install dir>"
 
 It fails when the platform's refill or wiring panel differs from the installed vanilla diving suit
 locker's, when the vanilla exosuit loses the tag the platform accepts, or when the package's game
-version is behind the installed game. Run it after a game update.
+version is not the installed game's. It also checks the package's files, art and sprite paths. Run
+it after a game update.
 
 ## Credits
 

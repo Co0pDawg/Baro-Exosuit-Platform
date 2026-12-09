@@ -1,6 +1,6 @@
 # Changelog
 
-## 1.1.0 (game 1.15.34.1)
+## 1.1.0 (game 1.15.38.1)
 
 First release of the fork, from Exosuit Platform 1.0.1 (Workshop 2935499310, built for game 1.0.9.0).
 

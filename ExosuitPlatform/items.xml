@@ -14,7 +14,7 @@
     </Deconstruct>
     <Sprite name="Exosuit Locker Vertical" texture="%ModDir%/EXOPLACE.png" depth="0.74" sourcerect="12,20,255,380" origin="0.5,0.5" />
     <DecorativeSprite texture="%ModDir%/EXOPLACE.png" depth="0.72" sourcerect="260,20,255,380" origin="0.5,0.5" />
-    <Powered powerconsumption="50" currpowerconsumption="50" isactive="true">
+    <Powered powerconsumption="20" currpowerconsumption="20" isactive="true">
       <GuiFrame relativesize="0.18,0.15" minsize="350,160" maxsize="420,192" anchor="Center" relativeoffset="0,-0.1" style="ItemUI" msg="ItemMsgInteractSelect" />
     </Powered>
     <!-- ConnectionPanel: the vanilla diving suit locker's (tests/verify.py compares it with the installed game). -->

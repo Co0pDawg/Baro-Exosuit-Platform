@@ -16,7 +16,7 @@ without the Home & Harbor DLC.
 |---|---|---|
 | Holds | 1 suit tagged `deepdivinglarge` (the exosuit and other suits of its size) | 1 diving suit, but not those |
 | Oxygen refill | the tank inside the stored suit, while powered | the same |
-| Power | 50 kW | 10 kW |
+| Power | 20 kW | 10 kW |
 | Get it | fabricator, 20 s: 4 steel + 4 iron, mechanical 20 and electrical 20 | sub editor only |
 | Move it | detach with a wrench; the stored suit drops out | fixed |
 | Deconstruct | 4 steel + 4 iron | - |

@@ -13,7 +13,9 @@ First release of the fork, from Exosuit Platform 1.0.1 (Workshop 2935499310, bui
 - Fixed the misspelled `drawnventory` attribute on the suit slot, and added the vanilla suit slot icon.
 - Made the platform linkable to oxygen generators and intake vents in the sub editor, as the vanilla
   locker is.
+- Lowered the power draw from 50 kW to 20 kW, twice the vanilla locker's: the platform refills oxygen
+  only and recharges nothing.
 - Dropped the Chinese text, which described the old behaviour.
 - Renamed the package to "Exosuit Platform - H&H Updated". The item identifier is unchanged.
 
-Unchanged: the recipe, the 50 kW power draw, the wrench detach, the art and the suits it accepts.
+Unchanged: the recipe, the wrench detach, the art and the suits it accepts.

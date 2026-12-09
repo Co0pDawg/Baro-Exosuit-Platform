@@ -1,0 +1,19 @@
+# Changelog
+
+## 1.1.0 (game 1.15.34.1)
+
+First release of the fork, from Exosuit Platform 1.0.1 (Workshop 2935499310, built for game 1.0.9.0).
+
+- Added a working oxygen refill: the vanilla diving suit locker's `Vent`, which refills the tank
+  inside the stored suit while the platform is powered. It links itself to the submarine's oxygen
+  generators.
+- Rewrote the description, which claimed a battery and oxygen refill the item never had.
+- Replaced the wiring panel with the current vanilla locker's. The old one had two misspelled
+  particle attributes the game ignored, an older failure sound and no electric shock.
+- Fixed the misspelled `drawnventory` attribute on the suit slot, and added the vanilla suit slot icon.
+- Made the platform linkable to oxygen generators and intake vents in the sub editor, as the vanilla
+  locker is.
+- Dropped the Chinese text, which described the old behaviour.
+- Renamed the package to "Exosuit Platform - H&H Updated". The item identifier is unchanged.
+
+Unchanged: the recipe, the 50 kW power draw, the wrench detach, the art and the suits it accepts.

@@ -7,7 +7,7 @@ this comes down.
 
 # Exosuit Platform - H&H Updated
 
-A Barotrauma mod that adds the **Exosuit Platform** (`EXOdivingsuitlocker`): a wall-mounted stand
+A Barotrauma mod that adds the **Exosuit Platform** (`EXOdivingsuitlocker`): a floor-standing stand
 that stores an exosuit, the way a diving suit locker stores a diving suit. It changes no vanilla
 item, so it works with the vanilla exosuit or a modded one. Updated for game 1.15.34.1, with or
 without the Home & Harbor DLC.
@@ -30,6 +30,8 @@ without the Home & Harbor DLC.
   not; the text no longer says so.
 - **The wiring panel is the current vanilla one** (electric shock on a failed rewire, working spark
   effect).
+- **It stands on the floor.** Aim and click, and the platform drops to the deck under the cursor.
+  On the wall grid its height left it stuck at one spot in a normal room.
 - A misspelled attribute is fixed, and the suit slot shows the vanilla diving suit icon.
 
 The identifier is unchanged, so platforms in an existing save carry over. See `CHANGELOG.md`.

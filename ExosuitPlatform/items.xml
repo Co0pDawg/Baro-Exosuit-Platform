@@ -51,7 +51,8 @@
       <Containable items="deepdivinglarge" />
     </ItemContainer>
     <Body width="250" height="350" density="20" />
-    <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" msg="ItemMsgDetachWrench" PickingTime="5.0" aimpos="65,-10" handle1="0,0" attachable="true" aimable="true" attachedbydefault="true">
+    <!-- AttachesToFloor: the platform is nearly as tall as a room, so on the wall grid the floor and ceiling pin it at one height. -->
+    <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" msg="ItemMsgDetachWrench" PickingTime="5.0" aimpos="65,-10" handle1="0,0" attachable="true" aimable="true" attachedbydefault="true" AttachesToFloor="true">
       <RequiredItem items="wrench" type="Equipped" />
       <StatusEffect target="This" type="Always">
         <Conditional attached="false" targetitemcomponentname="Holdable" />

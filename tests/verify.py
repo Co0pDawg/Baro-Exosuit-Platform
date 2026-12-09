@@ -94,6 +94,10 @@ def main() -> int:
         if texture and not (base / texture.replace("%ModDir%/", "")).is_file():
             failures.append(f"<{element.tag}> texture {texture} does not exist")
 
+    holdable = {k.lower(): v.lower() for k, v in child(platform, "holdable").attrib.items()}
+    if holdable.get("attachable") != "true" or holdable.get("attachestofloor") != "true":
+        failures.append("the platform must be attachable and mount on the floor (AttachesToFloor)")
+
     containable = [c.get("items", "").lower() for c in container if c.tag.lower() == "containable"]
     if containable != [SUIT_TAG]:
         failures.append(f"platform holds {containable}, expected ['{SUIT_TAG}']")

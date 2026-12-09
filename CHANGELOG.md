@@ -17,6 +17,8 @@ First release of the fork, from Exosuit Platform 1.0.1 (Workshop 2935499310, bui
   only and recharges nothing.
 - The platform now mounts standing on the floor (`AttachesToFloor`) instead of on the wall grid, where
   its height pinned it between floor and ceiling. Platforms already mounted in a save stay put.
+- The deck sits flush with the floor: the sprites stop just under the hazard stripe, so the underside
+  in the art is not drawn. The art file is unchanged.
 - Dropped the Chinese text, which described the old behaviour.
 - Renamed the package to "Exosuit Platform - H&H Updated". The item identifier is unchanged.
 

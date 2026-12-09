@@ -12,8 +12,10 @@
       <Item identifier="steel" amount="4" />
       <Item identifier="iron" amount="4" />
     </Deconstruct>
-    <Sprite name="Exosuit Locker Vertical" texture="%ModDir%/EXOPLACE.png" depth="0.74" sourcerect="12,20,255,380" origin="0.5,0.5" />
-    <DecorativeSprite texture="%ModDir%/EXOPLACE.png" depth="0.72" sourcerect="260,20,255,380" origin="0.5,0.5" />
+    <!-- Both sprites stop at row 344 of the sheet, just under the hazard stripe: the deck then sits flush with the floor
+         and the underside in the art (rows 344 to 400) is not drawn. Keep the two heights equal or the crane shifts. -->
+    <Sprite name="Exosuit Locker Vertical" texture="%ModDir%/EXOPLACE.png" depth="0.74" sourcerect="12,20,255,324" origin="0.5,0.5" />
+    <DecorativeSprite texture="%ModDir%/EXOPLACE.png" depth="0.72" sourcerect="260,20,255,324" origin="0.5,0.5" />
     <Powered powerconsumption="20" currpowerconsumption="20" isactive="true">
       <GuiFrame relativesize="0.18,0.15" minsize="350,160" maxsize="420,192" anchor="Center" relativeoffset="0,-0.1" style="ItemUI" msg="ItemMsgInteractSelect" />
     </Powered>
@@ -50,7 +52,7 @@
       <StatusEffect type="OnFire" target="This" tags="onfire" duration="1" stackable="false" />
       <Containable items="deepdivinglarge" />
     </ItemContainer>
-    <Body width="250" height="350" density="20" />
+    <Body width="250" height="300" density="20" />
     <!-- AttachesToFloor: the platform is nearly as tall as a room, so on the wall grid the floor and ceiling pin it at one height. -->
     <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" msg="ItemMsgDetachWrench" PickingTime="5.0" aimpos="65,-10" handle1="0,0" attachable="true" aimable="true" attachedbydefault="true" AttachesToFloor="true">
       <RequiredItem items="wrench" type="Equipped" />

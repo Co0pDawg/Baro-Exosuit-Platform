@@ -31,7 +31,8 @@ without the Home & Harbor DLC.
 - **The wiring panel is the current vanilla one** (electric shock on a failed rewire, working spark
   effect).
 - **It stands on the floor.** Hold Aim and press Use, and the platform drops to the deck under the cursor.
-  On the wall grid its height left it stuck at one spot in a normal room.
+  On the wall grid its height left it stuck at one spot in a normal room. Its hazard-striped deck sits
+  flush with the floor; the underside in the original art is not drawn.
 - A misspelled attribute is fixed, and the suit slot shows the vanilla diving suit icon.
 
 The identifier is unchanged, so platforms in an existing save carry over. See `CHANGELOG.md`.

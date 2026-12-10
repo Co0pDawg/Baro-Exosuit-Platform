@@ -1,0 +1,65 @@
+<?xml version="1.0" encoding="utf-8"?>
+<Items>
+  <!-- No oxygentankrefiller tag, as in the original: the Load Items order targets that tag. The refill does not need it. -->
+  <Item name="" identifier="EXOdivingsuitlocker" category="Diving" linkable="true" allowedlinks="oxygenerator,intakevent" tags="container,divingsuitcontainer,divingsuitcontainerwindow" pickdistance="50" scale="0.5">
+    <Fabricate suitablefabricators="fabricator" requiredtime="20">
+      <RequiredSkill identifier="mechanical" level="20" />
+      <RequiredSkill identifier="electrical" level="20" />
+      <RequiredItem identifier="steel" amount="4" />
+      <RequiredItem identifier="iron" amount="4" />
+    </Fabricate>
+    <Deconstruct time="15">
+      <Item identifier="steel" amount="4" />
+      <Item identifier="iron" amount="4" />
+    </Deconstruct>
+    <!-- Both sprites stop at row 344 of the sheet, just under the hazard stripe: the deck then sits flush with the floor
+         and the underside in the art (rows 344 to 400) is not drawn. Keep the two heights equal or the crane shifts. -->
+    <Sprite name="Exosuit Locker Vertical" texture="%ModDir%/EXOPLACE.png" depth="0.74" sourcerect="12,20,255,324" origin="0.5,0.5" />
+    <DecorativeSprite texture="%ModDir%/EXOPLACE.png" depth="0.72" sourcerect="260,20,255,324" origin="0.5,0.5" />
+    <Powered powerconsumption="20" currpowerconsumption="20" isactive="true">
+      <GuiFrame relativesize="0.18,0.15" minsize="350,160" maxsize="420,192" anchor="Center" relativeoffset="0,-0.1" style="ItemUI" msg="ItemMsgInteractSelect" />
+    </Powered>
+    <!-- ConnectionPanel: the vanilla diving suit locker's (tests/verify.py compares it with the installed game). -->
+    <ConnectionPanel selectkey="Action" canbeselected="true" msg="ItemMsgRewireScrewdriver" hudpriority="10">
+      <GuiFrame relativesize="0.2,0.32" minsize="400,350" maxsize="480,420" anchor="Center" style="ConnectionPanel" />
+      <RequiredSkill identifier="electrical" level="25" />
+      <StatusEffect type="OnFailure" target="Character" targetlimbs="LeftHand,RightHand" AllowWhenBroken="true">
+        <Sound file="Content/Sounds/Damage/Electrocution1.ogg" range="1000" />
+        <Explosion range="100.0" stun="0" force="1.0" flames="false" shockwave="false" sparks="true" underwaterbubble="false" />
+        <Affliction identifier="stun" strength="4" probability="0.5" />
+        <Affliction identifier="electricshock" strength="60" />
+        <Affliction identifier="burn" strength="5" />
+        <ParticleEmitter particle="ElectricShock" DistanceMin="10" DistanceMax="25" ParticleAmount="5" ScaleMin="0.1" ScaleMax="0.12" />
+      </StatusEffect>
+      <RequiredItem items="screwdriver" type="Equipped" />
+      <ParticleEmitter particle="spark" particleamount="5" emitinterval="1.05" anglemax="360" distancemax="20" scalemin="0.5" scalemax="1" mincondition="0.0" maxcondition="15.0" />
+      <ParticleEmitter particle="fleshsmoke" particlespersecond="2" scalemin="1" scalemax="2" mincondition="0.0" maxcondition="50.0" />
+      <input name="power_in" displayname="connection.powerin" />
+    </ConnectionPanel>
+    <!-- Oxygen refill: the vanilla diving suit locker's Vent, less its save-upgrade element (verify.py compares it).
+         It links itself to the sub's oxygen generators when the platform first updates aboard, and the effect
+         reaches the tank inside the stored suit. -->
+    <Vent LinkWithOtherVentsIdOrTag="oxygengenerator" ShouldOxygenFlowToHull="false" FixedOxygenConsumptionFromOtherVents="10">
+      <IsActiveConditional targetitemcomponent="Powered" Voltage="gt 0.1" />
+      <StatusEffect type="OnActive" targettype="Contained" TargetContainedRecursively="true" targettags="refillableoxygensource" Condition="1.0" Comparison="And">
+        <Conditional HasTag="refillableoxygensource" />
+        <Conditional targetcontainer="true" HasStatusTag="!eq onfire" />
+      </StatusEffect>
+    </Vent>
+    <ItemContainer hideitems="false" drawinventory="true" capacity="1" slotsperrow="1" itempos="124,-168" iteminterval="0,0" canbeselected="true" containedspritedepth="0.73" msg="ItemMsgInteractSelect">
+      <GuiFrame relativesize="0.2,0.25" anchor="Center" minsize="140,170" maxsize="280,280" style="ItemUI" />
+      <SlotIcon slotindex="0" texture="Content/Map/LabelIcons.png" sourcerect="512,0,256,256" origin="0.5,0.5" />
+      <StatusEffect type="OnFire" target="This" tags="onfire" duration="1" stackable="false" />
+      <Containable items="deepdivinglarge" />
+    </ItemContainer>
+    <Body width="250" height="300" density="20" />
+    <!-- AttachesToFloor: the platform is nearly as tall as a room, so on the wall grid the floor and ceiling pin it at one height. -->
+    <Holdable selectkey="Select" pickkey="Use" slots="RightHand+LeftHand" msg="ItemMsgDetachWrench" PickingTime="5.0" aimpos="65,-10" handle1="0,0" attachable="true" aimable="true" attachedbydefault="true" AttachesToFloor="true">
+      <RequiredItem items="wrench" type="Equipped" />
+      <StatusEffect target="This" type="Always">
+        <Conditional attached="false" targetitemcomponentname="Holdable" />
+        <DropContainedItems />
+      </StatusEffect>
+    </Holdable>
+  </Item>
+</Items>

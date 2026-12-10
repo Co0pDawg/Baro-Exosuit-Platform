@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<infotexts language="English" translatedname="English">
+  <entityname.EXOdivingsuitlocker>Exosuit Platform</entityname.EXOdivingsuitlocker>
+  <entitydescription.EXOdivingsuitlocker>A mountable platform that holds an exosuit. While powered, it refills the oxygen tank inside the suit from the submarine's oxygen generator.\n(Hold the Aim key and press the Use key to stand it on the floor)</entitydescription.EXOdivingsuitlocker>
+</infotexts>

@@ -1,2 +1,77 @@
-# Baro-Exosuit-Platform
-Barotrauma mod: Exosuit Platform updated for the current game, with a working oxygen refill
+**This is not my original work.** [MKSERY](https://steamcommunity.com/profiles/76561198316859075)
+made the platform in [Better Exosuit with Platform](https://steamcommunity.com/sharedfiles/filedetails/?id=2920285952),
+and [Battle Engineer](https://steamcommunity.com/profiles/76561198145396989) cut it out as the standalone
+[Exosuit Platform](https://steamcommunity.com/sharedfiles/filedetails/?id=2935499310) this fork starts
+from. All original art and design are theirs; I only updated it for the current game. If either asks,
+this comes down.
+
+# Exosuit Platform - H&H Updated
+
+A Barotrauma mod that adds the **Exosuit Platform** (`EXOdivingsuitlocker`): a floor-standing stand
+that stores an exosuit, the way a diving suit locker stores a diving suit. It changes no vanilla
+item, so it works with the vanilla exosuit or a modded one. Updated for game 1.15.38.1, with or
+without the Home & Harbor DLC.
+
+| | Exosuit Platform | Vanilla Diving Suit Locker |
+|---|---|---|
+| Holds | 1 suit tagged `deepdivinglarge` (the exosuit and other suits of its size) | 1 diving suit, but not those |
+| Oxygen refill | the tank inside the stored suit, while powered | the same |
+| Power | 20 kW | 10 kW |
+| Get it | fabricator, 20 s: 4 steel + 4 iron, mechanical 20 and electrical 20 | sub editor only |
+| Move it | detach with a wrench; the stored suit drops out | fixed |
+| Deconstruct | 4 steel + 4 iron | - |
+
+## What this update changes
+
+- **The oxygen refill works.** The old platform said it refilled the suit but had nothing that did.
+  It now carries the vanilla locker's refill. It links itself to the submarine's oxygen generators,
+  so a platform built mid-campaign needs no sub editor.
+- **The description is true.** The platform never recharged a battery or fuel rod, and still does
+  not; the text no longer says so.
+- **The wiring panel is the current vanilla one** (electric shock on a failed rewire, working spark
+  effect).
+- **It stands on the floor.** Hold Aim and press Use, and the platform drops to the deck under the cursor.
+  On the wall grid its height left it stuck at one spot in a normal room. Its hazard-striped deck sits
+  flush with the floor; the underside in the original art is not drawn.
+- A misspelled attribute is fixed, and the suit slot shows the vanilla diving suit icon.
+
+The identifier is unchanged, so platforms in an existing save carry over. See `CHANGELOG.md`.
+
+## Install
+
+Copy `ExosuitPlatform/` to `<Barotrauma>/LocalMods/ExosuitPlatform`, enable **Exosuit Platform - H&H
+Updated** in the Mods menu, and disable the old Workshop **Exosuit Platform** (2935499310). Both
+define the same item, so only one may be enabled.
+
+## Notes
+
+- The refill needs power and a running oxygen generator on the same submarine.
+- The platform finds the oxygen generators once per round, the first time it is powered aboard. If
+  that happened on another submarine or an outpost, the refill starts from the next round.
+- It does not carry the `oxygentankrefiller` tag, so the Load Items order ignores it.
+- English only. The original's Chinese text described the old behaviour and is not included.
+
+## Verify
+
+Requires Python 3.10+.
+
+```
+python -I tests/verify.py "<Barotrauma install dir>"
+```
+
+It fails when the platform's refill or wiring panel differs from the installed vanilla diving suit
+locker's, when the vanilla exosuit loses the tag the platform accepts, or when the package's game
+version is not the installed game's. It also checks the package's files, art and sprite paths. Run
+it after a game update.
+
+## Credits
+
+The platform, its art and its design are by [MKSERY](https://steamcommunity.com/profiles/76561198316859075)
+(Workshop 2920285952), through the standalone cut by
+[Battle Engineer](https://steamcommunity.com/profiles/76561198145396989) (Workshop 2935499310). The art
+is used unchanged with credit and removed if the author asks. See `CREDITS.md`.
+
+## License
+
+MIT, see `LICENSE`. The license covers the code (`tests/`), not the platform art or the item design
+(see `CREDITS.md`).

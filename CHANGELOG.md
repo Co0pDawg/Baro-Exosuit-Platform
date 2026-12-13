@@ -1,5 +1,12 @@
 # Changelog
 
+## 1.1.1 (game 1.15.38.1)
+
+- The refill now also links to intake vents. Subs that take oxygen from an intake vent and have no
+  oxygen generator, such as the Knuckleduster, left the platform unlinked, so it never refilled.
+- A platform placed with 1.1.0 keeps the old link setting in the save. Re-place it, or set its *Link
+  With Other Vents Id Or Tag* to `oxygengenerator,intakevent` in the sub editor.
+
 ## 1.1.0 (game 1.15.38.1)
 
 First release of the fork, from Exosuit Platform 1.0.1 (Workshop 2935499310, built for game 1.0.9.0).

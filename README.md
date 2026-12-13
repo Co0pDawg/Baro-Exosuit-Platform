@@ -24,8 +24,8 @@ without the Home & Harbor DLC.
 ## What this update changes
 
 - **The oxygen refill works.** The old platform said it refilled the suit but had nothing that did.
-  It now carries the vanilla locker's refill. It links itself to the submarine's oxygen generators,
-  so a platform built mid-campaign needs no sub editor.
+  It now carries the vanilla locker's refill. It links itself to the submarine's oxygen generators or
+  intake vent, so a platform built mid-campaign needs no sub editor.
 - **The description is true.** The platform never recharged a battery or fuel rod, and still does
   not; the text no longer says so.
 - **The wiring panel is the current vanilla one** (electric shock on a failed rewire, working spark
@@ -45,10 +45,13 @@ define the same item, so only one may be enabled.
 
 ## Notes
 
-- The refill needs power and a running oxygen generator on the same submarine.
-- The platform finds the oxygen generators once per round, the first time it is powered aboard. If
+- The refill needs power and a running oxygen generator or an intake vent on the same submarine.
+- The platform finds the oxygen generators and intake vents once per round, the first time it is powered aboard. If
   that happened on another submarine or an outpost, the refill starts from the next round.
 - It does not carry the `oxygentankrefiller` tag, so the Load Items order ignores it.
+- A platform placed with 1.1.0 keeps that version's link setting in the save, which skips intake
+  vents. On a sub with an intake vent and no oxygen generator, re-place it, or in the sub editor set
+  its *Link With Other Vents Id Or Tag* to `oxygengenerator,intakevent`.
 - English only. The original's Chinese text described the old behaviour and is not included.
 
 ## Verify

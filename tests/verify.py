@@ -21,11 +21,19 @@ ITEM_ID = "exodivingsuitlocker"
 SUIT_TAG = "deepdivinglarge"
 # Only present so old saves pick up the vanilla locker's new attribute; the platform never had a Vent.
 VANILLA_ONLY_CHILDREN = {"upgrade"}
+# The vanilla locker reaches intake vents through its oxygentankrefiller tag, which the platform leaves out
+# (the Load Items order targets it), so the platform names intake vents in its own link list instead.
+VENT_LINK_ATTR = "linkwithotherventsidortag"
+VENT_LINKS = "oxygengenerator,intakevent"
 
 
-def canon(element: ET.Element, skip: frozenset[str] = frozenset()) -> tuple[object, ...]:
+def canon(
+    element: ET.Element, skip: frozenset[str] = frozenset(), skip_attrs: frozenset[str] = frozenset()
+) -> tuple[object, ...]:
     """Case-insensitive, order-preserving form of an element, as the game reads it."""
-    attrs = tuple(sorted((k.lower(), v.strip().lower()) for k, v in element.attrib.items()))
+    attrs = tuple(
+        sorted((k.lower(), v.strip().lower()) for k, v in element.attrib.items() if k.lower() not in skip_attrs)
+    )
     children = tuple(canon(c) for c in element if c.tag.lower() not in skip)
     return (element.tag.lower(), attrs, children)
 
@@ -78,8 +86,14 @@ def main() -> int:
     )
     for tag in ("vent", "connectionpanel"):
         skip = frozenset(VANILLA_ONLY_CHILDREN)
-        if canon(child(platform, tag), skip) != canon(child(locker, tag), skip):
+        skip_attrs = frozenset({VENT_LINK_ATTR} if tag == "vent" else ())
+        if canon(child(platform, tag), skip, skip_attrs) != canon(child(locker, tag), skip, skip_attrs):
             failures.append(f"<{tag}> differs from the vanilla diving suit locker's")
+    vent = {k.lower(): v.replace(" ", "").lower() for k, v in child(platform, "vent").attrib.items()}
+    if vent.get(VENT_LINK_ATTR) != VENT_LINKS:
+        failures.append(f"the Vent must link with '{VENT_LINKS}', not '{vent.get(VENT_LINK_ATTR)}'")
+    if "oxygengenerator" not in child(locker, "vent").get("LinkWithOtherVentsIdOrTag", "").lower():
+        failures.append("the vanilla locker's Vent no longer links with oxygen generators")
 
     # The Vent's IsActiveConditional names the Powered component; without it the refill never runs.
     powered = [c for c in platform if c.tag.lower() == "powered"]

@@ -37,9 +37,10 @@
       <input name="power_in" displayname="connection.powerin" />
     </ConnectionPanel>
     <!-- Oxygen refill: the vanilla diving suit locker's Vent, less its save-upgrade element (verify.py compares it).
-         It links itself to the sub's oxygen generators when the platform first updates aboard, and the effect
-         reaches the tank inside the stored suit. -->
-    <Vent LinkWithOtherVentsIdOrTag="oxygengenerator" ShouldOxygenFlowToHull="false" FixedOxygenConsumptionFromOtherVents="10">
+         It links itself to the sub's oxygen generators and intake vents when the platform first updates aboard, and
+         the effect reaches the tank inside the stored suit. The vanilla locker reaches intake vents through its
+         oxygentankrefiller tag instead, which this platform leaves out, so it names intakevent here. -->
+    <Vent LinkWithOtherVentsIdOrTag="oxygengenerator,intakevent" ShouldOxygenFlowToHull="false" FixedOxygenConsumptionFromOtherVents="10">
       <IsActiveConditional targetitemcomponent="Powered" Voltage="gt 0.1" />
       <StatusEffect type="OnActive" targettype="Contained" TargetContainedRecursively="true" targettags="refillableoxygensource" Condition="1.0" Comparison="And">
         <Conditional HasTag="refillableoxygensource" />

@@ -7,10 +7,22 @@ this comes down.
 
 # Exosuit Platform - H&H Updated
 
-A Barotrauma mod that adds the **Exosuit Platform** (`EXOdivingsuitlocker`): a floor-standing stand
-that stores an exosuit, the way a diving suit locker stores a diving suit. It changes no vanilla
-item, so it works with the vanilla exosuit or a modded one. Updated for game 1.15.38.1, with or
-without the Home & Harbor DLC.
+A floor-standing stand that stores an exosuit, the way a diving suit locker stores a diving suit, and refills the suit's oxygen tank while it is powered. It changes no vanilla item, so it works with the vanilla exosuit or a modded one.
+
+<!-- screenshot: docs/images/exosuit-platform.png (in-game, added later) -->
+
+## Get it
+
+[Exosuit Platform - H&H Updated on the Steam Workshop](https://steamcommunity.com/sharedfiles/filedetails/?id=3854510115).
+
+To install from this repo instead, copy `ExosuitPlatform/` to `<Barotrauma>/LocalMods/ExosuitPlatform` and enable **Exosuit Platform - H&H Updated** in the Mods menu.
+
+- Barotrauma 1.15.38.1, with or without the Home & Harbor DLC.
+- Disable the old Workshop **Exosuit Platform** ([2935499310](https://steamcommunity.com/sharedfiles/filedetails/?id=2935499310)). Both define the same item, so only one may be enabled.
+
+## What it does
+
+A floor-standing platform that stores an exosuit and refills the suit's oxygen tank while it is powered.
 
 | | Exosuit Platform | Vanilla Diving Suit Locker |
 |---|---|---|
@@ -21,7 +33,7 @@ without the Home & Harbor DLC.
 | Move it | detach with a wrench; the stored suit drops out | fixed |
 | Deconstruct | 4 steel + 4 iron | - |
 
-## What this update changes
+### What this update changes
 
 - **The oxygen refill works.** The old platform said it refilled the suit but had nothing that did.
   It now carries the vanilla locker's refill. It links itself to the submarine's oxygen generators or
@@ -37,13 +49,13 @@ without the Home & Harbor DLC.
 
 The identifier is unchanged, so platforms in an existing save carry over. See `CHANGELOG.md`.
 
-## Install
+## Testing status
 
-Copy `ExosuitPlatform/` to `<Barotrauma>/LocalMods/ExosuitPlatform`, enable **Exosuit Platform - H&H
-Updated** in the Mods menu, and disable the old Workshop **Exosuit Platform** (2935499310). Both
-define the same item, so only one may be enabled.
+- Published on the Workshop after a boot test. It has not been play-tested in game.
+- A script, `tests/verify.py`, checks the package against the installed game after each update.
+- Multiplayer has not been tested.
 
-## Notes
+## Compatibility and known issues
 
 - The refill needs power and a running oxygen generator or an intake vent on the same submarine.
 - The platform finds the oxygen generators and intake vents once per round, the first time it is powered aboard. If
@@ -54,25 +66,20 @@ define the same item, so only one may be enabled.
   its *Link With Other Vents Id Or Tag* to `oxygengenerator,intakevent`.
 - English only. The original's Chinese text described the old behaviour and is not included.
 
-## Verify
-
-Requires Python 3.10+.
-
-```
-python -I tests/verify.py "<Barotrauma install dir>"
-```
-
-It fails when the platform's refill or wiring panel differs from the installed vanilla diving suit
-locker's, when the vanilla exosuit loses the tag the platform accepts, or when the package's game
-version is not the installed game's. It also checks the package's files, art and sprite paths. Run
-it after a game update.
-
 ## Credits
 
 The platform, its art and its design are by [MKSERY](https://steamcommunity.com/profiles/76561198316859075)
 (Workshop 2920285952), through the standalone cut by
 [Battle Engineer](https://steamcommunity.com/profiles/76561198145396989) (Workshop 2935499310). The art
 is used unchanged with credit and removed if the author asks. See `CREDITS.md`.
+
+## For developers
+
+The item identifier is `EXOdivingsuitlocker`. `tests/verify.py` fails when the platform's refill or wiring panel differs from the installed vanilla diving suit locker's; how to run it is in [docs/development.md](docs/development.md). Run it after a game update.
+
+```
+python -I tests/verify.py "<Barotrauma install dir>"
+```
 
 ## License
 

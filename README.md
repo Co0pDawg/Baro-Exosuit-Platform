@@ -85,3 +85,5 @@ python -I tests/verify.py "<Barotrauma install dir>"
 
 MIT, see `LICENSE`. The license covers the code (`tests/`), not the platform art or the item design
 (see `CREDITS.md`).
+
+<sub>🤖 Generated with [Claude Code](https://claude.com/claude-code), built with [Orc-istration](https://github.com/Co0pDawg/Orc-istration) 🧌 in [Orca ADE](https://github.com/stablyai/orca) 🐋</sub>
